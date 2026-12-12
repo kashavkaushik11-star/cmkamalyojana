@@ -19,3 +19,6 @@ body{min-height:100vh}header:not(.site-header){background:#fff;border-bottom:1px
 .page-heading h1{margin:8px 0;color:#174d39;font-size:clamp(28px,4vw,42px)}
 .page-heading p{margin:0;color:#627168}
 @media(max-width:650px){.page-banner{min-height:190px}.page-banner .banner-caption{left:18px;right:18px;bottom:17px}.content-visual{height:180px}.info-cards{grid-template-columns:1fr}.tile-image{height:185px}}
+
+/* User-provided CM KAMAL poster gallery */
+.poster-section{padding:54px 0;background:#fbf8f1}.poster-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}.poster-card{overflow:hidden;background:#fff;border:1px solid #e8e2d5;border-radius:16px;box-shadow:0 12px 30px #3b2d160c}.poster-card img{display:block;width:100%;height:auto;aspect-ratio:2.15/1;object-fit:cover}.poster-card .poster-caption{padding:17px 20px}.poster-card h3{margin:0 0 6px;color:#174d39;font-size:18px}.poster-card p{margin:0;color:#69776e;font-size:13px;line-height:1.7}.poster-disclaimer{margin-top:20px;padding:16px 18px;border-radius:10px;background:#fff2d9;color:#65502c;font-size:13px;line-height:1.8}.poster-disclaimer strong{color:#694512}@media(max-width:650px){.poster-grid{grid-template-columns:1fr}.poster-section{padding:38px 0}}
