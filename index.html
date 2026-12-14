@@ -19,8 +19,8 @@
 <div class="portal-topline">सीएम कमल योजना • जानकारी एवं आवेदन मार्गदर्शिका</div>
 <header class="portal-header"><div class="portal-nav wrap">
 <a class="portal-brand" href="index.html"><span class="portal-lotus" aria-hidden="true">✿</span><span><b>CM Kamal Yojana</b><small>मुख्यमंत्री कर्मशील आत्मनिर्भर महिला योजना</small></span></a>
-<button class="portal-menu" aria-label="मेन्यू" onclick="document.querySelector('.portal-links').classList.toggle('show')">☰</button>
-<nav class="portal-links" onclick="if(event.target.closest('a'))this.classList.remove('show')"><a href="#overview">योजना परिचय</a><a href="#categories">श्रेणियाँ</a><a href="#benefits">सहायता व लाभ</a><a href="#process">आवेदन प्रक्रिया</a><a href="#eligibility">पात्रता जांचें</a><a class="portal-apply" href="article-application.html">आवेदन जानकारी</a></nav>
+<button class="portal-menu" type="button" aria-label="मेन्यू खोलें" aria-expanded="false" onclick="togglePortalMenu(this);event.stopPropagation()">☰</button>
+<nav class="portal-links" id="portalMobileMenu" onclick="if(event.target.closest('a'))closePortalMenu()"><a href="#overview">योजना परिचय</a><a href="#categories">श्रेणियाँ</a><a href="#benefits">सहायता व लाभ</a><a href="#process">आवेदन प्रक्रिया</a><a href="#eligibility">पात्रता जांचें</a><a class="portal-apply" href="article-application.html">आवेदन जानकारी</a></nav>
 </div></header>
 <main>
 <section class="portal-hero" id="overview"><div class="wrap portal-hero-inner"><div><span class="portal-kicker">उत्तर प्रदेश • महिला सशक्तिकरण</span><h1>सीएम कमल योजना</h1><p>महिलाओं को आत्मनिर्भरता, कौशल विकास और स्वरोजगार से जोड़ने की योजना के बारे में जरूरी जानकारी एक ही जगह पढ़ें।</p><div class="portal-hero-actions"><a class="portal-btn primary" href="article-cm-kamal-yojana.html">योजना परिचय पढ़ें <span>→</span></a><a class="portal-btn outline" href="#eligibility">पात्रता की जानकारी देखें</a></div><p class="portal-note">यह स्वतंत्र जानकारी पोर्टल है, उत्तर प्रदेश सरकार की आधिकारिक वेबसाइट नहीं।</p></div><div class="portal-hero-art cm-photo-art"><img class="cm-hero-photo" src="https://upcmo.up.nic.in/images/ADITYANATH_YOGI_CMUP.jpg" alt="उत्तर प्रदेश के मुख्यमंत्री योगी आदित्यनाथ" loading="eager"><div class="art-stat"><strong>₹20,000</strong><small>रिपोर्टों में बताई गई कुल सहायता*</small></div><div class="art-caption">माननीय मुख्यमंत्री, उत्तर प्रदेश</div></div></div></section>
@@ -50,6 +50,23 @@
 </main>
 <footer class="portal-footer"><div class="wrap portal-footer-grid"><div><a class="portal-brand footer-portal-brand" href="index.html"><span class="portal-lotus">✿</span><span><b>CM Kamal Yojana</b><small>योजना जानकारी पोर्टल</small></span></a><p>सीएम कमल योजना से संबंधित सार्वजनिक जानकारी, समाचार अपडेट और आवेदन मार्गदर्शिका।</p></div><div><b>त्वरित लिंक</b><a href="article-cm-kamal-yojana.html">योजना परिचय</a><a href="article-eligibility.html">पात्रता</a><a href="article-application.html">आवेदन प्रक्रिया</a></div><div><b>महत्वपूर्ण</b><a href="about.html">हमारे बारे में</a><a href="contact.html">संपर्क</a><a href="privacy-policy.html">गोपनीयता नीति</a><a href="disclaimer.html">अस्वीकरण</a></div></div><div class="portal-bottom">© 2026 CM Kamal Yojana • स्वतंत्र सूचना पोर्टल • सरकारी वेबसाइट नहीं</div></footer>
 <script>
+function togglePortalMenu(button){
+ const menu=document.getElementById('portalMobileMenu');
+ if(!menu)return;
+ const isOpen=menu.classList.toggle('show');
+ button.setAttribute('aria-expanded',String(isOpen));
+ button.setAttribute('aria-label',isOpen?'मेन्यू बंद करें':'मेन्यू खोलें');
+}
+function closePortalMenu(){
+ const menu=document.getElementById('portalMobileMenu');
+ const button=document.querySelector('.portal-menu');
+ if(menu)menu.classList.remove('show');
+ if(button){button.setAttribute('aria-expanded','false');button.setAttribute('aria-label','मेन्यू खोलें');}
+}
+document.addEventListener('click',function(event){
+ const nav=document.querySelector('.portal-nav');
+ if(nav&&!nav.contains(event.target))closePortalMenu();
+});
 function checkPortalEligibility(){
  const age=document.getElementById('ageRange').value;
  const up=document.getElementById('upResident').checked;
