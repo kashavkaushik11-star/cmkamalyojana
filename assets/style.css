@@ -176,3 +176,13 @@ body{min-height:100vh}header:not(.site-header){background:#fff;border-bottom:1px
   .portal-btn{padding:11px 13px;font-size:12px}
   .portal-hero-art{height:215px!important}
 }
+
+
+/* Final mobile hamburger menu behavior */
+@media(max-width:780px){
+ .portal-header{z-index:100}
+ .portal-nav{position:relative!important;overflow:visible!important}
+ .portal-menu{position:relative!important;z-index:102!important;cursor:pointer;touch-action:manipulation}
+ .portal-links{z-index:101!important;display:none!important;pointer-events:none}
+ .portal-links.show{display:flex!important;pointer-events:auto}
+}
