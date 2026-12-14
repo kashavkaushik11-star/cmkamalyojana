@@ -216,3 +216,8 @@ body{min-height:100vh}header:not(.site-header){background:#fff;border-bottom:1px
  }
  .portal-mobile-details>.portal-links .portal-apply{text-align:center!important;margin-top:4px!important}
 }
+
+
+/* BJP lotus election symbol in site header */
+.portal-lotus.bjp-symbol{background:#fff!important;box-shadow:none!important;padding:5px;box-sizing:border-box}
+.portal-lotus.bjp-symbol img{display:block;width:100%;height:100%;object-fit:contain}
