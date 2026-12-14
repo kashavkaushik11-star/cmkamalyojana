@@ -221,3 +221,22 @@ body{min-height:100vh}header:not(.site-header){background:#fff;border-bottom:1px
 /* BJP lotus election symbol in site header */
 .portal-lotus.bjp-symbol{background:#fff!important;box-shadow:none!important;padding:5px;box-sizing:border-box}
 .portal-lotus.bjp-symbol img{display:block;width:100%;height:100%;object-fit:contain}
+
+
+/* Keep the lotus symbol confined to the small header logo slot */
+.portal-brand .portal-lotus.bjp-symbol{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 48px!important;width:48px!important;height:48px!important;
+  min-width:48px!important;max-width:48px!important;min-height:48px!important;max-height:48px!important;
+  overflow:hidden!important;position:relative!important;padding:5px!important;box-sizing:border-box!important;
+  border-radius:14px!important;background:#fff!important;
+}
+.portal-brand .portal-lotus.bjp-symbol img{
+  display:block!important;position:static!important;inset:auto!important;
+  width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;
+  max-width:36px!important;max-height:36px!important;object-fit:contain!important;
+}
+@media(max-width:780px){
+ .portal-brand .portal-lotus.bjp-symbol{flex-basis:42px!important;width:42px!important;height:42px!important;min-width:42px!important;max-width:42px!important;min-height:42px!important;max-height:42px!important}
+ .portal-brand .portal-lotus.bjp-symbol img{width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;max-width:32px!important;max-height:32px!important}
+}
