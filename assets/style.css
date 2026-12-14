@@ -137,3 +137,42 @@ body{min-height:100vh}header:not(.site-header){background:#fff;border-bottom:1px
 .cm-photo-art:after{content:"";position:absolute;inset:45% 0 0;border-radius:0 0 34px 34px;background:linear-gradient(transparent,rgba(25,42,34,.48));pointer-events:none}
 .cm-photo-art .art-stat,.cm-photo-art .art-caption{z-index:2}
 @media(max-width:780px){.cm-photo-art{width:min(85%,320px);height:250px}.cm-photo-art .cm-hero-photo{border-radius:28px}}
+
+
+/* Mobile navigation and layout refinements */
+@media(max-width:780px){
+  .portal-nav{position:relative;gap:10px;padding-top:8px;padding-bottom:8px}
+  .portal-brand{flex:1;min-width:0;gap:9px}
+  .portal-brand b{font-size:16px;white-space:nowrap}
+  .portal-brand small{font-size:10px;line-height:1.35}
+  .portal-menu{flex:0 0 46px;width:46px;height:44px;display:grid;place-items:center;margin-left:auto;padding:0}
+  .portal-links{
+    position:absolute!important;top:calc(100% + 7px)!important;left:auto!important;right:0!important;
+    width:min(88vw,330px)!important;max-height:70vh;overflow-y:auto;
+    display:none;flex-direction:column;align-items:stretch;justify-content:flex-start;
+    gap:2px!important;padding:9px!important;margin:0!important;
+    background:#fff;border:1px solid #e6ece9;border-radius:14px;
+    box-shadow:0 14px 35px rgba(23,48,42,.18);z-index:50;
+  }
+  .portal-links.show{display:flex!important}
+  .portal-links a{display:block!important;width:100%;box-sizing:border-box;padding:12px 14px!important;margin:0!important;
+    min-height:0!important;line-height:1.35!important;font-size:14px!important;white-space:normal!important;
+    border-radius:9px;text-align:left}
+  .portal-links a:hover{background:#f4f8f5}
+  .portal-links .portal-apply{text-align:center;margin-top:5px!important}
+  .portal-hero-inner{padding-top:28px;padding-bottom:28px}
+  .portal-hero-inner>div:first-child{text-align:center}
+  .portal-hero h1{font-size:clamp(34px,9vw,43px);line-height:1.22}
+  .portal-hero p{font-size:14px;line-height:1.75}
+  .portal-hero-art{width:min(82vw,330px)!important;height:235px!important;margin:8px auto 0}
+  .cm-photo-art .cm-hero-photo{object-position:center 20%;border-radius:28px}
+  .portal-update{margin-top:18px;padding:14px;gap:10px}
+}
+@media(max-width:420px){
+  .portal-brand b{font-size:15px}
+  .portal-brand small{max-width:230px;font-size:9px}
+  .portal-lotus{width:40px;height:40px;font-size:25px;border-radius:13px}
+  .portal-hero-actions{gap:8px}
+  .portal-btn{padding:11px 13px;font-size:12px}
+  .portal-hero-art{height:215px!important}
+}
